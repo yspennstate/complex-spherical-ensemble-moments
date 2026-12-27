@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sphere}{\mathbb S^2}
+
+\title{Complex moments at several points of the spherical ensemble}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the complex spherical ensemble we obtain joint exponential moments of the logarithmic Green field at distinct points for complex charges of real parts greater than $-2$. The corresponding characteristic-polynomial moments follow by adjoining a charge at infinity. A localized inverse for each radial Toeplitz matrix reduces the interaction to the covariance of pairs of logarithms.
+\end{abstract}
+
+\section{Introduction}\label{s0}
+Keles and Lambert \cite[Theorem 1.2]{KL} obtained the real-exponent
+Fisher--Hartwig asymptotics for the complex spherical ensemble, with
+a quantitative error and even with a growing number of points under
+their separation and size conditions. Lahiry and Wolfs \cite{LW} obtain
+asymptotics of joint moments for random normal matrices, the spherical
+ensemble among them, when the exponents are nonnegative integers that
+may vary with the matrix size. We treat complex exponents at
+a fixed number of points by a different argument.
+
+\leavevmode\phantomsection\label{d1}Let $X_1,\ldots,X_n$ have density proportional to
+$\prod_{a<b}d(X_a,X_b)^2$ relative to the product of uniform probability
+measures $\mu$ on the unit sphere $\sphere$, where $d(x,y)=|x-y|/2$.
+\leavevmode\phantomsection\label{d3}Under stereographic projection these are the eigenvalues of $AB^{-1}$
+for independent matrices $A,B$ with independent standard circular complex
+Gaussian entries \cite[Section 1.1]{CGX}. \phantomsection\label{def:stereo}For the extended complex plane
+$\C\cup\{\infty\}$ one has
+\[
+ d(z,w)=\frac{|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}},\qquad
+ d(z,\infty)=(1+|z|^2)^{-1/2}
+\]
+for finite arguments in the first formula and finite $z$ in the second.
+\leavevmode\phantomsection\label{d4}Write $L_n(h)=\sum_{a=1}^n h(X_a)$ and $g_p=\log d(\cdot,p)$.
+\leavevmode\phantomsection\label{d5}All positive bases have powers defined by the real logarithm $\log$.
+Write $\E$ for expectation, $I_n$ for the identity and $G$ for Barnes' $G$-function.
+Here $o(1)$ tends to zero as $n\to\infty$.
+
+Chafa\"i, Garc\'ia-Zelada and Xu \cite[Section 1.8]{CGX} give the
+one-point Green moment and the characteristic-polynomial moment at
+zero. \leavevmode\phantomsection\label{d6}Their Open problem 1.12 asks for the Green-field asymptotic
+in equation (1.14) there. It begins “Show that for all distinct $p_1,\ldots,p_k\in\overline{\C}$
+and all $\gamma_1,\ldots,\gamma_k\in\C$ with
+$\operatorname{Re}\gamma_i>-2$ for all $1\le i\le k$, $\ldots$”
+Open problem 1.11 asks for characteristic-polynomial moments locally
+uniformly in $z$ and $\gamma$ for $-2<\operatorname{Re}\gamma<2$.
+Its multipoint question reads “More generally, for all
+$z_1,\ldots,z_k\in\C$ distinct and $\gamma_1,\ldots,\gamma_k\in\C$
+with $\operatorname{Re}\gamma_i>-2$, $1\le i\le k$, and
+$\operatorname{Re}(\gamma_1+\cdots+\gamma_k)<2$, $\ldots$”
+We give the two requested formulas below with $\gamma_i=2s_i$.
+\leavevmode\phantomsection\label{def:real}We write $\operatorname{Re}$ for real part and index the marked points by $i,j$. In \cite{KL} the centered Green function is $-g_p-1/2$ and the corresponding
+exponent is $-2s_i$. Their Lemma 6.2 allows a complex exponent at one point.
+
+We compare the determinant for all the points with the product
+of the single-point determinants. A beta integral localizes each inverse
+on the scale $n^{-1/2}$. In the resulting relative error all terms of
+degree one cancel. Its Hilbert--Schmidt norm tends to zero, while the
+trace retains a pair interaction given by a spherical Dirichlet integral.
+
+\begin{theorem}\label{green}
+\leavevmode\phantomsection\label{d7}For a fixed number $k$ of distinct points $p_1,\ldots,p_k$ on $\sphere$,
+let $s_i\in\C$, $\operatorname{Re}s_i>-1$, and $S=\sum_i s_i$. Then
+\begin{equation}\label{greenformula}
+ \E\exp\left(2\sum_i s_i L_n(g_{p_i})\right)
+ =
+ \frac{e^{-nS-S/2-S^2/2}(2\pi)^{S/2}n^{\sum_i s_i^2/2}}
+ {\prod_i G(1+s_i)}
+ \prod_{i<j}d(p_i,p_j)^{-2s_i s_j}(1+o(1)).
+\end{equation}
+The error is uniform on compact subsets of these parameters, including
+the distinct point configuration.
+\end{theorem}
+
+\begin{theorem}\label{char}
+\leavevmode\phantomsection\label{d8}For distinct finite $z_i$ and the same exponents with
+$\operatorname{Re}S<1$, put $P_n(z)=\det(zI_n-AB^{-1})$ and
+$L_i=1+|z_i|^2$. Then, locally uniformly,
+\begin{equation}\label{charformula}
+ \E\prod_i |P_n(z_i)|^{2s_i}
+ =
+ \frac{\prod_i L_i^{ns_i}(n/L_i)^{s_i^2}}
+ {G(1-S)\prod_i G(1+s_i)}
+ \prod_{i<j}\left(\frac{n}{|z_i-z_j|^2}\right)^{s_i s_j}(1+o(1)).
+\end{equation}
+\end{theorem}
+Indeed $\log|w-z_i|=g_{z_i}(w)-g_\infty(w)+\tfrac12\log L_i$.
+Add the point $\infty$ with exponent $-S$ in Theorem \ref{green}.
+The total exponent becomes zero and the extra powers of $L_i$ from
+the distances are $s_i(S-s_i)-s_i S=-s_i^2$.
+The exponent of $n$ is $(\sum_i s_i^2+S^2)/2
+=\sum_i s_i^2+\sum_{i<j}s_i s_j$, proving Theorem~\ref{char}.
+
+\section{Finite matrices}\label{s9}
+\leavevmode\phantomsection\label{d10}Set $N=n-1$ and write $v_x$ for the unit vector of components
+\[
+ (v_x)_j=\binom Nj^{1/2}\frac{z^j}{(1+|z|^2)^{N/2}},
+ \qquad 0\le j\le N,
+\]
+where $z$ is the coordinate of $x$. At infinity take the last coordinate
+vector. \leavevmode\phantomsection\label{d11}We use $^*$ for adjoint and $\|\cdot\|$ for Euclidean norm. Only overall phases depend on the choice of section.
+The binomial formula and a beta integral give
+\[
+ |v_x^*v_y|=(1-d(x,y)^2)^{N/2},\qquad
+ T(h):=n\int h(x)v_x v_x^*\,\dd\mu(x),\qquad T(1)=I_n .
+\]
+In fact $|z|^2/(1+|z|^2)$ is uniform on $[0,1]$, independently of the
+uniform argument. Rotations act unitarily up to phases: $v_x$ is the
+$N$th symmetric tensor power of $(1,z)/\sqrt{1+|z|^2}$ in the
+normalized monomial basis, and unitary changes of the two coordinates
+preserve the distance and act transitively. For integrable $h$,
+expansion of two determinants and permutation of variables give
+\begin{equation}\label{detid}
+ \E\prod_{a=1}^n h(X_a)=\det T(h).
+\end{equation}
+Indeed $|\det[v_{X_a}]_{a=1}^n|^2$ equals the density up to a constant
+by the Vandermonde formula, and $T(1)=I_n$ normalizes the result.
+
+\leavevmode\phantomsection\label{d12}Put $r_i(x)=d(x,p_i)$, $\ell_i(x)=\log r_i(x)^2$ and
+$f_i(x)=r_i(x)^{2s_i}$. All products over distinct indices are integrable
+since $2\operatorname{Re}s_i>-2$. Write $A_i=T(f_i)$.
+\leavevmode\phantomsection\label{d13}We write $\Tr$ for trace. In coordinates centered at $p_i$, $A_i$ is diagonal by angle integration.
+For $s=s_i$ its $j$th diagonal entry is
+$n\binom Nj\int_0^1 t^{j+s}(1-t)^{N-j}\,\dd t$, giving
+\begin{equation}\label{eigen}
+ \lambda_j(s)=\frac{\Gamma(n+1)}{\Gamma(n+1+s)}
+                    \frac{\Gamma(j+1+s)}{\Gamma(j+1)},\qquad 0\le j<n ,
+\end{equation}
+where $\Gamma$ is Euler's gamma function. These never vanish in the stated
+domain. As in \cite[Section 1.8]{CGX}, the one-point determinant is
+\begin{align}
+ \det A_i
+ &=\left(\frac{\Gamma(n+1)}{\Gamma(n+1+s)}\right)^n
+ \frac{G(n+1+s)}{G(n+1)G(1+s)}\notag\\
+ &=\frac{e^{-ns-s/2-s^2/2}(2\pi)^{s/2} n^{s^2/2}}{G(1+s)}
+ (1+o(1)).\label{single}
+\end{align}
+Here $G(1)=1$ and $G(z+1)=\Gamma(z)G(z)$.
+\leavevmode\phantomsection\label{d14}The log gamma difference at $n+1+s,n+1$ is
+$s\log n+s(s+1)/(2n)+O(n^{-2})$.
+The log Barnes difference is
+$sn(\log n-1)+s\log(2\pi)/2+(s^2/2)\log n+O(n^{-1})$
+by the sector expansions \cite[5.11.8 and 5.17.5]{DLMF}.
+These estimates are uniform for bounded shifts.
+
+\section{Inverse localization}\label{s15}
+\leavevmode\phantomsection\label{d16}All constants below may depend on a compact parameter set with positive
+minimum pair distance and a strict lower bound above $-1$ on the real
+parts. Put $\delta=n^{-1/2}$,
+$w_i(x)=(r_i(x)+\delta)^{2\operatorname{Re}s_i}$ and
+$b_i(x)=\delta/(r_i(x)+\delta)$.
+Use $C,c>0$ for bounds whose values may change. The estimates need
+only hold for sufficiently large $n$.
+
+\begin{lemma}\label{inverse}
+\leavevmode\phantomsection\label{d17}For $B=A_1\cdots A_k$ one has
+\[
+ |v_x^*A_i^{-1}v_y|\le C w_i(x)^{-1}e^{-c n d(x,y)^2},\qquad
+ \|B^{-1}v_y\|\le C\prod_i w_i(y)^{-1}.
+\]
+The second estimate holds for any subproduct in any order and for its adjoint.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{d18}Use coordinates with $p_i=0$, and abbreviate $r=r_i(x)$, $r'=r_i(y)$.
+Let $a,b$ be the products of corresponding first and second components
+of the two unit lifts of $x,y$ in $\C^2$, conjugating the lift of $x$.
+Then $|a|=\sqrt{(1-r^2)(1-r'^2)}$, $|b|=rr'$ and
+$|a+b|=\sqrt{1-d(x,y)^2}$. \leavevmode\phantomsection\label{d19}Write $H(v)=(a+(1-v)b)^N$ for $0\le v\le1$.
+For $s=s_i$ and $h=(1+nr^2)^{-1}$, inversion of \eqref{eigen} gives
+\begin{align}
+ v_x^*A_i^{-1}v_y
+ =\frac{\Gamma(n+1+s)}{\Gamma(n+1)\Gamma(1+s)}
+ \bigg[&h^s H(0)+s\int_0^h v^{s-1}(H(v)-H(0))\,\dd v\notag\\
+       &+s\int_h^1 v^{s-1}H(v)\,\dd v\bigg].\label{invint}
+\end{align}
+For $\operatorname{Re}s>0$ this is the beta integral
+$s\int_0^1 v^{s-1}(1-v)^j\,\dd v$ applied to the binomial sum.
+The subtraction extends it holomorphically through $s=0$ to
+$\operatorname{Re}s>-1$.
+
+The convex bound $(1-v)|a+b|+v|a|$ for the base of $H$ gives
+\[
+ |H(v)|\le C e^{-c n(d(x,y)^2+v(r^2+r'^2))},\qquad
+ |H'(v)|\le C nrr' e^{-c n d(x,y)^2}.
+\]
+Indeed $1-|a|\ge(r^2+r'^2)/2$, $1-|a+b|\ge d(x,y)^2/2$
+and $d(x,y)^2\le2(r^2+r'^2)$.
+Since $r'\le r+d(x,y)$, $hnrr'\le C(1+nd(x,y)^2)$.
+The middle integral in \eqref{invint} is therefore bounded by
+$C h^{\operatorname{Re}s}e^{-c n d(x,y)^2}$ after decreasing $c$.
+For the last integral substitute $v=ht$. If $nr^2\ge1$ the tail in $t$
+is exponentially small as $t\to\infty$, and otherwise $1/h<2$.
+This gives the same bound. The prefactor is $O(n^{\operatorname{Re}s})$,
+and $(nh)^{\operatorname{Re}s}$ is comparable to $w_i(x)^{-1}$.
+
+For any $i$, either ratio of $w_i(x)$ and $w_i(y)$ is bounded by
+$(1+d(x,y)/\delta)^{2|\operatorname{Re}s_i|}$ by the triangle inequality.
+Insert $I_n=T(1)$ between inverse factors and at the left end acting on
+$v_y$. Each weight may be moved to $y$ at a cost polynomial in the
+sum of scaled step lengths. Gaussian decay absorbs this cost, and
+$n\int e^{-cn d(x,y)^2}\dd\mu(x)\le 1/c$ since $d(x,y)^2$ is uniform.
+The claim follows by taking norms and using $\|v_x\|=1$.
+Adjoints correspond to conjugate exponents and reversed order.
+\end{proof}
+
+\section{The multiplicative error}\label{s20}
+\leavevmode\phantomsection\label{d21}Write $D=T(\prod_i f_i)-B$, $E=B^{-1}D$ and
+$J(x)=\sum_{i<j} b_i(x)b_j(x)$. For $k=1$ take $J=0$.
+\begin{lemma}\label{err}
+\leavevmode\phantomsection\label{d22}One has
+\[
+ \|Ev_x\|\le C J(x),\qquad
+ \|E\|_{\HS}^2=O(n^{-1}\log n),\]\[
+ \Tr E=\sum_{i<j}s_i s_j\Tr\big(T(\ell_i\ell_j)-T(\ell_i)T(\ell_j)\big)+o(1),
+\]
+where $\|E\|_{\HS}^2=\Tr(E^*E)$.
+\end{lemma}
+\begin{proof}
+We give the localization details since a norm bound on the unweighted
+inverse may grow as a large power of $n$.
+\leavevmode\phantomsection\label{d23}For fixed $x$, choose $a_i=(r_i(x)+\delta)^{2s_i}$ and
+$u_i(y)=f_i(y)-a_i$.
+\leavevmode\phantomsection\label{d24}For some $0<\beta<2$ with $\beta>\max_i(-2\operatorname{Re}s_i)$
+uniformly on the compact set, put
+$H_i(y)=1+(\delta/r_i(y))^\beta$. For a fixed sufficiently large $M$,
+\begin{equation}\label{osc}
+ |u_i(y)|\le C w_i(x)b_i(x)(1+d(x,y)/\delta)^M H_i(y).
+\end{equation}
+Indeed if $d(x,y)+\delta\le(r_i(x)+\delta)/2$, the two radii are
+comparable and the derivative of the power gives the estimate.
+Otherwise $b_i(x)(1+d(x,y)/\delta)>1/2$. For nonnegative real part
+use $r_i(y)\le r_i(x)+d(x,y)$. For negative real part use
+$(r_i(x)+\delta)/r_i(y)\le1+(d(x,y)+\delta)/r_i(y)$.
+These bounds imply \eqref{osc} almost everywhere. The same estimate
+holds for
+$\ell_i(y)-2\log(r_i(x)+\delta)$ with $w_i$ replaced by one, by the
+derivative of the logarithm in the first region and the logarithmic
+bound by small powers of a ratio and its reciprocal elsewhere.
+
+\leavevmode\phantomsection\label{def:subset}For any subset $I\subseteq\{1,\ldots,k\}$ one has
+\begin{equation}\label{gauss}
+ n\int e^{-c n d(x,y)^2}\prod_{i\in I}H_i(y)\,\dd\mu(y)\le C .
+\end{equation}
+Outside the disjoint disks $r_i<\delta$ all factors are bounded.
+Inside one disk all but one are bounded and
+$n\int_0^\delta(\delta/r)^\beta 2r\,\dd r=2/(2-\beta)$.
+This proves the assertion also when several symbols are evaluated at
+the same integration variable.
+
+Expand both terms of $D$ in the $u_i$ and $a_i$, keeping their order.
+The empty and singleton terms cancel since $T(1)=I_n$.
+A remaining term for $|I|\ge2$ is
+\[
+ \Big(\prod_{i\notin I}a_i\Big)
+ \left(T\Big(\prod_{i\in I}u_i\Big)-\prod_{i\in I}T(u_i)\right)
+\]
+with increasing order in the last product.
+Act on $v_x$ and multiply by $B^{-1}$ on the left. For the first term
+the integral uses one vector $v_y$, a scalar $v_y^*v_x$ and the
+product of symbol differences. For the second term there is a chain
+of integration vectors, with a factor $v_y^*v_{y'}$ for each consecutive
+pair, ending at $x$. Every scalar overlap is bounded by
+$e^{-cn d(y,y')^2}$. Lemma \ref{inverse} at the leftmost vector cancels
+all the weights $w_i(x)$ up to a polynomial in the sum of step lengths
+divided by $\delta$. This polynomial and the ones in \eqref{osc} are
+absorbed in the exponentials. Integrate from the leftmost variable
+using \eqref{gauss} successively. The resulting bound is
+$C\prod_{i\in I}b_i(x)$. Summing proves $\|Ev_x\|\le C J(x)$.
+The same argument without the inverse gives
+$\|Dv_x\|\le C J(x)\prod_i w_i(x)$.
+\leavevmode\phantomsection\label{d25}It also bounds
+\[
+ D_{ij}=T(\ell_i\ell_j)-T(\ell_i)T(\ell_j),\qquad
+ \|D_{ij}v_x\|\le C b_i(x)b_j(x)
+\]
+by subtracting the indicated logarithmic constants.
+
+At most one $r_i$ can be smaller than a fixed positive fraction of
+the minimum pair distance. Consequently $J\le C\delta^2$ away from
+such disks and $J\le C\delta^2/(r_i+\delta)$ in the disk of $p_i$.
+By $T(1)=I_n$,
+\[
+ \|E\|_{\HS}^2=n\int\|Ev_x\|^2\,\dd\mu(x)
+ \le C n\delta^4(1+|\log\delta|).
+\]
+\leavevmode\phantomsection\label{d26}We write $O_\varepsilon$ for bounds depending on the disk radius $\varepsilon$. On the union of disks $r_i<\varepsilon$ for small fixed
+$\varepsilon>0$, $n\int J(x)\,\dd\mu(x)\le C\varepsilon$ with the
+integral restricted to that union. This controls their contribution
+to the traces of $E$ and $D_{ij}$ by the same bound.
+
+On the complement of these disks we can instead expand with $a_i=f_i(x)$.
+All symbols are smooth near $x$ with derivatives bounded in terms of
+$\varepsilon$. With $d(x,y)<\varepsilon/2$,
+\[
+ f_i(y)-f_i(x)=f_i(x)s_i(\ell_i(y)-\ell_i(x))
+                  +O_\varepsilon(d(x,y)^2).
+\]
+\leavevmode\phantomsection\label{d27}Put $F=\prod_i f_i(x)$. In a chain with $m\le k$ variables
+$y_1,\ldots,y_m$ and $y_{m+1}=x$, if $d(x,y_j)\ge\varepsilon/2$ for some $j$, then
+one step has length at least $\varepsilon/(2k)$. Thus
+\[
+ \prod_{q=1}^m e^{-cn d(y_q,y_{q+1})^2}
+ \le e^{-cn\varepsilon^2/(8k^2)}
+ \prod_{q=1}^m e^{-(c/2)n d(y_q,y_{q+1})^2}.
+\]
+At any variable a product of differences of distinct symbols
+from their values at $x$ is bounded by
+$C_\varepsilon n^{k\beta/2}\prod_{i\in I}H_i(y_q)$,
+since $r^{-\beta}=\delta^{-\beta}(\delta/r)^\beta$.
+This applies to the logarithms too. An inverse or its adjoint at
+$y_1$ costs at most $C n^{\sum_i|\operatorname{Re}s_i|}$ by
+Lemma~\ref{inverse}. Integrating the remaining Gaussians by
+\eqref{gauss} bounds the far part by
+$C_\varepsilon n^{M'}e^{-cn\varepsilon^2/(8k^2)}$ for a fixed $M'$.
+On the near part each power of $d(x,y_j)$ costs a factor $\delta$ after integration,
+by bounding it by the sum of the step lengths and absorbing the
+scaled lengths into half the Gaussian decay.
+Thus a product of $j$ differences costs
+$O_\varepsilon(\delta^j)$ in norm, and a quadratic error costs one
+additional power of $\delta$. Cancellation of singleton terms gives
+\[
+ Dv_x=\Big(\prod_i f_i(x)\Big)\sum_{i<j}s_i s_j D_{ij}v_x
+          +O_\varepsilon(\delta^3).
+\]
+For the inverse on the other side of the inner product use
+\[
+ (B^{-1})^*v_x-\bar F^{-1}v_x
+ =-\bar F^{-1}(B^{-1})^*(B^*-\bar F I_n)v_x .
+\]
+Expand $B^*$ in reverse order with each factor written as
+$\overline{f_i(x)}I_n+T(\overline{f_i}-\overline{f_i(x)})$.
+The constant product cancels. In each remaining integral the
+leftmost vector is $(B^{-1})^*v_{y_1}$. Its norm is
+$O_\varepsilon(1)$ on the near part since every $r_i(y_1)\ge
+\varepsilon/2$. At least one difference supplies a factor
+$O_\varepsilon(\delta)$ after integration. The far part satisfies
+the exponential estimate above. Since $|F|$ is bounded below, the
+left side is $O_\varepsilon(\delta)$ in norm. Pairing this error
+with $Dv_x=O_\varepsilon(\delta^2)$ costs $O_\varepsilon(\delta^3)$.
+It follows that
+\[
+ v_x^*Ev_x=\sum_{i<j}s_i s_j v_x^*D_{ij}v_x+O_\varepsilon(\delta^3).
+\]
+Integrate against $n\,\dd\mu(x)$, use $n\delta^3\to0$ and let
+$\varepsilon$ decrease to zero. This proves the trace assertion.
+\end{proof}
+
+\section{Evaluation of the traces}\label{s28}
+For $i\ne j$, expansion using $T(1)=I_n$ gives
+\begin{equation}\label{pair}
+ \Tr D_{ij}=\frac{n^2}{2}\iint
+ (\ell_i(x)-\ell_i(y))(\ell_j(x)-\ell_j(y))
+ (1-d(x,y)^2)^{n-1}\,\dd\mu(x)\dd\mu(y).
+\end{equation}
+Here the two linear terms in the expansion of the differences use
+symmetry in $x,y$.
+
+The part with $r_i(x)<\varepsilon$ or $r_j(x)<\varepsilon$ is
+$O(\varepsilon)$ uniformly in large $n$. For clarity, the bound for a
+logarithmic difference with the value at $x$ itself has the form
+\[
+ |\ell_i(y)-\ell_i(x)|\le C b_i(x)(1+d(x,y)/\delta)^M
+ \big(H_i(y)+H_i(x)\big).
+\]
+This follows from \eqref{osc} for logarithms and
+$\log(1+\delta/r_i(x))\le C b_i(x)H_i(x)$.
+Thus the absolute integral in $y$ with the factor $n$ is bounded by
+$C b_i(x)b_j(x)H_i(x)H_j(x)$ by \eqref{gauss}.
+In a disk of radius $\varepsilon$ the remaining integral is bounded
+by a constant times
+$\int_0^\varepsilon (1+(\delta/r)^\beta)r/(r+\delta)\,\dd r$
+for $\delta<\varepsilon$. Splitting at $\delta$ shows this is
+$O(\varepsilon)$ for $\beta<2$.
+
+\leavevmode\phantomsection\label{d29}Elsewhere use geodesic coordinates at $x$ on the unit sphere.
+For $t=d(x,y)^2$, the angle is uniform and the geodesic radius is
+$2\arcsin\sqrt t$. The angular mean of the product of the differences
+is $2t\,\nabla\ell_i(x)\cdot\nabla\ell_j(x)+O_\varepsilon(t^{3/2})$
+for small $t$, since the angular mean of a unit tangent vector times
+its transpose is half the identity. Larger $t$ contributes an exponentially
+small error after integration by logarithmic integrability.
+Since $t$ has uniform measure and
+$n^2\int_0^1 t(1-t)^{n-1}\dd t=n/(n+1)$, while the corresponding
+moment of $t^{3/2}$ is $O(n^{-1/2})$, we get
+\[
+ \lim_{n\to\infty}\Tr D_{ij}
+ =\int\nabla\ell_i\cdot\nabla\ell_j\,\dd\mu
+ =-1-\log d(p_i,p_j)^2 .
+\]
+\leavevmode\phantomsection\label{d30}Write $\delta_p$ for unit mass at $p$. For unit sphere area measure $\dd A=4\pi\,\dd\mu$ the Laplacian
+$\Delta=\operatorname{div}\nabla$ satisfies
+$\Delta\ell_j=4\pi\delta_{p_j}-1$. In polar angle $\theta$ about $p_j$,
+$\ell_j=2\log\sin(\theta/2)$ has radial derivative $\cot(\theta/2)$,
+giving the constant $-1$ off the pole and flux $4\pi$ at it.
+Integration by parts on the complement of small disks now gives the
+claim, since the cross gradient is integrable, the boundary term at
+$p_i$ with $\ell_i$ times the normal derivative of $\ell_j$ is
+$O(\varepsilon|\log\varepsilon|)$, and
+$\int\ell_i\,\dd\mu=\int_0^1\log t\,\dd t=-1$.
+
+\leavevmode\phantomsection\label{d31}Finally, $\|E\|_{\rm op}\le\|E\|_{\HS}\to0$.
+For $m\ge2$, $|\Tr E^m|\le\|E\|_{\HS}^2\|E\|_{\rm op}^{m-2}$.
+The convergent log determinant series therefore gives
+\[
+ \frac{\det T(\prod_i f_i)}{\prod_i\det A_i}
+ =\det(I_n+E)
+ =\exp\left(\sum_{i<j}s_i s_j(-1-\log d(p_i,p_j)^2)+o(1)\right).
+\]
+Combining \eqref{single} over $i$ with this ratio gives \eqref{greenformula},
+since $\sum_i s_i^2/2+\sum_{i<j}s_i s_j=S^2/2$.
+All bounds hold uniformly on the stated compact sets.
+
+\section{Open problems}\label{s32}
+\leavevmode\phantomsection\label{d33}When two points approach one another at distance $a/\sqrt n$,
+what replaces the pair factor in \eqref{greenformula} for complex
+exponents? How does the answer behave as $a\downarrow0$
+when the sum of the two real parts is at most $-1$ in the $s$ convention?
+Can one obtain a quantitative remainder for separated points uniform
+in a growing range of imaginary parts?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The repository for this article is \url{https://github.com/yspennstate/complex-spherical-ensemble-moments}. No data set is used. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments, the first draft and the final text. Claude (Anthropic) re-derived the proofs in a separate session and checked the references. The questions treated are those of Chafa\"i, Garc\'ia-Zelada and Xu, the one-point determinant follows their work, and the asymptotics of Barnes' function are taken from the NIST Digital Library of Mathematical Functions; Keles and Lambert treated real exponents earlier. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{CGX} D. Chafa\"i, D. Garc\'ia-Zelada and Y. Y. Xu.
+Singular central limit theorems for the spherical ensemble and beyond. \arx{2606.00330}, 2026.
+\bibitem{KL} A. Keles and G. Lambert. Fisher--Hartwig asymptotics for the spherical ensemble. \arx{2612.26791}, 2026.
+\bibitem{LW} S. Lahiry and T. Wolfs. Joint moments of characteristic polynomials of random normal matrices with varying exponents. \arx{2612.38077}, 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/5.11.E8}{Eq.~5.11.8} and
+\href{https://dlmf.nist.gov/5.17.E5}{Eq.~5.17.5}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$n,X_1,\ldots,X_n,X_a$, $\sphere,\mu$ & Particle count, particles, unit sphere and uniform probability. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d1]{p.~\pageref*{d1}}}\\[5pt]
+$d(z,w),z,w,\infty,\C$ & Half the chord length and stereographic coordinates including the pole. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[def:stereo]{p.~\pageref*{def:stereo}}}\\[5pt]
+$A,B$ & Independent complex Ginibre matrices. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d3]{p.~\pageref*{d3}}}\\[5pt]
+$L_n(h),g_p$ & Sum over particles and log distance to a pole. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d4]{p.~\pageref*{d4}}}\\[5pt]
+$\log,\E,I_n,G,o(1)$ & Natural log for powers, expectation, identity, Barnes function and a vanishing term. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d5]{p.~\pageref*{d5}}}\\[5pt]
+$\gamma,\gamma_i$ & Exponents in the source, twice our half charges. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d6]{p.~\pageref*{d6}}}\\[5pt]
+$k,p_i,s_i,S$ & Number of distinct poles, their locations, half charges and sum of half charges. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d7]{p.~\pageref*{d7}}}\\[5pt]
+$z_i,P_n,L_i$ & Arguments, characteristic polynomial and planar factors $1+|z_i|^2$. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d8]{p.~\pageref*{d8}}}\\[5pt]
+$N,v_x,j$ & Degree $n-1$, unit evaluation vector and coordinate index. & \hyperref[s9]{\S\ref*{s9}} & \mbox{\hyperref[d10]{p.~\pageref*{d10}}}\\[5pt]
+$^*,\Vert \cdot\Vert ,T(h)$ & Adjoint, Euclidean norm and Toeplitz matrix of a symbol. & \hyperref[s9]{\S\ref*{s9}} & \mbox{\hyperref[d11]{p.~\pageref*{d11}}}\\[5pt]
+$r_i,\ell_i,f_i,A_i$ & Distance, log squared distance, power of squared distance and its matrix. & \hyperref[s9]{\S\ref*{s9}} & \mbox{\hyperref[d12]{p.~\pageref*{d12}}}\\[5pt]
+$\Tr,s,\lambda_j,\Gamma$ & Trace, one half charge, radial eigenvalues and Euler gamma function. & \hyperref[s9]{\S\ref*{s9}} & \mbox{\hyperref[d13]{p.~\pageref*{d13}}}\\[5pt]
+$O(\cdot)$ & Bound up to a constant uniform on compact parameter sets. & \hyperref[s9]{\S\ref*{s9}} & \mbox{\hyperref[d14]{p.~\pageref*{d14}}}\\[5pt]
+$\delta,w_i,b_i,C,c$ & Microscopic scale, regularized modulus, variation factor and positive constants. & \hyperref[s15]{\S\ref*{s15}} & \mbox{\hyperref[d16]{p.~\pageref*{d16}}}\\[5pt]
+$B$ from here on & Ordered product of the single-point matrices. & \hyperref[s15]{\S\ref*{s15}} & \mbox{\hyperref[d17]{p.~\pageref*{d17}}}\\[5pt]
+$r,r',a,b$ & Two radii and two component products of unit lifts. & \hyperref[s15]{\S\ref*{s15}} & \mbox{\hyperref[d18]{p.~\pageref*{d18}}}\\[5pt]
+$H,v,h$ & Binomial polynomial, integration parameter and splitting point. & \hyperref[s15]{\S\ref*{s15}} & \mbox{\hyperref[d19]{p.~\pageref*{d19}}}\\[5pt]
+$D,E,J$ & Product defect, its left normalization and pair bound. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d21]{p.~\pageref*{d21}}}\\[5pt]
+$\Vert \cdot\Vert _{\HS}$ & Hilbert--Schmidt norm. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d22]{p.~\pageref*{d22}}}\\[5pt]
+$a_i,u_i$ & Frozen values and differences from them. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d23]{p.~\pageref*{d23}}}\\[5pt]
+$\beta,H_i,M$ & Integrable power, local majorant and polynomial degree. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d24]{p.~\pageref*{d24}}}\\[5pt]
+$D_{ij}$ & Product defect for two logarithms. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d25]{p.~\pageref*{d25}}}\\[5pt]
+$\varepsilon,O_\varepsilon$ & Disk radius and bounds allowed to depend on it. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d26]{p.~\pageref*{d26}}}\\[5pt]
+$F,m,y_q,M'$ & Product at the base point, chain length, integration points and polynomial exponent. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d27]{p.~\pageref*{d27}}}\\[5pt]
+$t,\nabla$ & Squared normalized distance and spherical gradient. & \hyperref[s28]{\S\ref*{s28}} & \mbox{\hyperref[d29]{p.~\pageref*{d29}}}\\[5pt]
+$\dd A,\Delta,\delta_p,\theta$ & Area, divergence of gradient, unit atom and polar angle. & \hyperref[s28]{\S\ref*{s28}} & \mbox{\hyperref[d30]{p.~\pageref*{d30}}}\\[5pt]
+$\Vert \cdot\Vert _{\rm op},m$ & Operator norm and power in the log determinant series. & \hyperref[s28]{\S\ref*{s28}} & \mbox{\hyperref[d31]{p.~\pageref*{d31}}}\\[5pt]
+$a$ & Scaled separation. & \hyperref[s32]{\S\ref*{s32}} & \mbox{\hyperref[d33]{p.~\pageref*{d33}}}\\[5pt]
+$I$ & Subset of the pole indices used in an expansion. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[def:subset]{p.~\pageref*{def:subset}}}\\[5pt]
+$\operatorname{Re},i,j$ & Real part and indices for the marked points. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[def:real]{p.~\pageref*{def:real}}}\\[5pt]
+\bottomrule
+\end{longtable}
+\end{document}
